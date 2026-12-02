@@ -1,116 +1,1902 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full bg-slate-50">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Aplikasi - Frontend Example</title>
+    <title>CariDalil — Sumber Rujukan Nash Al-Qur'an dan Sunnah Terverifikasi</title>
+    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
                     colors: {
-                        primary: '#4f46e5',
+                        emeraldDeep: '#0A4D38',
+                        emeraldHover: '#083D2C',
+                        emeraldMint: '#E6F4EE',
+                        emeraldSoft: '#D1FAE5',
+                        emeraldAccent: '#10B981',
+                        surfaceBg: '#F4F7F6',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(10, 77, 56, 0.06)',
+                        'card': '0 2px 10px rgba(15, 23, 42, 0.03)',
+                        'pill': '0 8px 30px rgba(10, 77, 56, 0.08)',
                     }
                 }
             }
         }
     </script>
+
+    <style>
+        body {
+            background-color: #F4F7F6;
+            color: #1E293B;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-arabic {
+            font-family: 'Amiri', serif;
+            line-height: 2.15;
+        }
+
+        /* Decorative Geometric Islamic Hero Background Pattern */
+        .islamic-hero-bg {
+            background-color: #0A4D38;
+            background-image: 
+                radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1'%3E%3Cpolygon points='40,5 75,40 40,75 5,40'/%3E%3Crect x='15' y='15' width='50' height='50'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Subtle fade transition between views */
+        .view-section {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
 </head>
-<body class="h-full font-sans antialiased text-slate-900">
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-emeraldMint selection:text-emeraldDeep">
 
-    <!-- ================= 1. HALAMAN LOGIN ================= -->
-    <div id="login-page" class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
-        <div class="sm:mx-auto sm:w-full sm:max-w-sm">
-            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white font-bold text-xl shadow-lg">
-                🚀
+    <!-- ========================================================= -->
+    <!-- STICKY TOP PILL NAVBAR (GLOBAL)                           -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 bg-gradient-to-b from-[#F4F7F6] via-[#F4F7F6]/90 to-transparent">
+        <nav class="max-w-6xl mx-auto bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-full px-4 sm:px-6 py-2.5 shadow-pill flex items-center justify-between">
+            
+            <!-- Brand Logo -->
+            <button onclick="navigateTo('quran-home')" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-emeraldMint border border-emerald-200/70 flex items-center justify-center text-emeraldDeep group-hover:bg-emeraldDeep group-hover:text-white transition-colors">
+                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                </div>
+                <span class="text-lg sm:text-xl font-extrabold tracking-tight text-emeraldDeep">Cari<span class="text-emerald-600">Dalil</span></span>
+            </button>
+
+            <!-- Center Navigation Links (Desktop) -->
+            <div class="hidden md:flex items-center gap-1.5 bg-slate-50/80 p-1 rounded-full border border-slate-100">
+                <button id="nav-quran" onclick="navigateTo('quran-home')" class="nav-pill px-5 py-2 rounded-full text-sm font-semibold transition-all bg-emeraldMint text-emeraldDeep">
+                    Al-Qur'an
+                </button>
+                <button id="nav-hadits" onclick="navigateTo('hadits-home')" class="nav-pill px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-emeraldDeep hover:bg-white transition-all">
+                    Hadits
+                </button>
+                <button id="nav-lapor" onclick="openReportForm()" class="nav-pill px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-emeraldDeep hover:bg-white transition-all">
+                    Lapor Kesalahan
+                </button>
             </div>
-            <h2 class="mt-6 text-center text-2xl font-bold tracking-tight text-slate-900">Masuk ke Akun Anda</h2>
-            <p class="mt-2 text-center text-sm text-slate-600">
-                Atau <span class="font-medium text-indigo-600 hover:text-indigo-500 cursor-pointer">daftar akun baru</span>
-            </p>
+
+            <!-- Right Utility Icons -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+                <button onclick="focusActiveSearch()" title="Pencarian Cepat" class="p-2.5 rounded-full text-slate-500 hover:text-emeraldDeep hover:bg-emeraldMint/60 transition-colors">
+                    <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </button>
+                <button onclick="showToast('Terakhir dibaca: QS. Al-Kahf Ayat 28 & HR. Muslim No. 2024')" title="Penanda & Riwayat Bacaan" class="p-2.5 rounded-full text-slate-500 hover:text-emeraldDeep hover:bg-emeraldMint/60 transition-colors relative">
+                    <i data-lucide="book-marked" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-emerald-500 rounded-full"></span>
+                </button>
+                <button onclick="showToast('Mode Pembaca Tamu Aktif — Akses Penuh Mushaf & Kutubus Sittah')" title="Profil Penuntut Ilmu" class="w-9 h-9 rounded-full bg-emeraldDeep text-white flex items-center justify-center hover:bg-emeraldHover transition-colors shadow-sm">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                </button>
+                
+                <!-- Mobile Menu Toggle -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-full text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 bg-white rounded-2xl border border-slate-200 shadow-lg p-2 flex flex-col gap-1">
+            <button id="m-nav-quran" onclick="navigateTo('quran-home'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-emeraldMint text-emeraldDeep">
+                Al-Qur'an
+            </button>
+            <button id="m-nav-hadits" onclick="navigateTo('hadits-home'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">
+                Hadits
+            </button>
+            <button id="m-nav-lapor" onclick="openReportForm(); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">
+                Lapor Kesalahan
+            </button>
         </div>
+    </header>
 
-        <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-sm">
-            <div class="bg-white px-6 py-8 shadow-xl ring-1 ring-slate-900/5 sm:rounded-xl sm:px-10">
-                <form class="space-y-6" onsubmit="handleLogin(event)">
-                    <div>
-                        <label for="email" class="block text-sm font-medium leading-6 text-slate-900">Alamat Email</label>
-                        <div class="mt-2">
-                            <input id="email" name="email" type="email" autocomplete="email" required 
-                                class="block w-full rounded-md border-0 py-2 px-3 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                                placeholder="nama@domain.com">
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT CONTAINER (SINGLE PAGE VIEWS)                -->
+    <!-- ========================================================= -->
+    <main class="flex-grow pb-16">
+
+        <!-- ===================================================== -->
+        <!-- VIEW 1: HALAMAN UTAMA AL-QUR'AN (DEFAULT INITIAL VIEW)-->
+        <!-- ===================================================== -->
+        <section id="view-quran-home" class="view-section">
+            <!-- Hero Banner -->
+            <div class="islamic-hero-bg text-white pt-10 pb-14 px-4 sm:px-6">
+                <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                    <!-- Left Title & Icon -->
+                    <div class="flex items-start sm:items-center gap-4 sm:gap-5 max-w-xl">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 shadow-inner">
+                            <span class="font-arabic text-3xl sm:text-4xl text-emerald-200 leading-none pt-1">القرآن</span>
+                        </div>
+                        <div>
+                            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Al-Qur'an</h1>
+                            <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+                                Baca dan telusuri ayat suci Al-Qur'an lengkap dengan transliterasi dan terjemahan resmi Kemenag RI.
+                            </p>
                         </div>
                     </div>
 
-                    <div>
-                        <div class="flex items-center justify-between">
-                            <label for="password" class="block text-sm font-medium leading-6 text-slate-900">Kata Sandi</label>
-                            <div class="text-sm">
-                                <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-500">Lupa sandi?</a>
-                            </div>
-                        </div>
-                        <div class="mt-2">
-                            <input id="password" name="password" type="password" autocomplete="current-password" required 
-                                class="block w-full rounded-md border-0 py-2 px-3 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                                placeholder="••••••••">
+                    <!-- Right Search Bar -->
+                    <div class="w-full lg:max-w-md">
+                        <form onsubmit="handleQuranSearch(event)" class="bg-white rounded-full p-1.5 pl-4 flex items-center shadow-lg border border-white/20">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0 mr-2.5"></i>
+                            <input 
+                                id="quran-search-input" 
+                                type="text" 
+                                oninput="filterSurahList(this.value)"
+                                placeholder="Nama/nomor surah, atau 2:124" 
+                                class="w-full text-sm text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent"
+                            >
+                            <button type="submit" class="bg-emeraldDeep hover:bg-emeraldHover text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors shrink-0">
+                                Cari
+                            </button>
+                        </form>
+                        <div class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-emerald-100/80 px-2">
+                            <span>Contoh:</span>
+                            <button type="button" onclick="quickOpenAlFatihah()" class="underline decoration-emerald-300/60 hover:text-white font-semibold">Al-Fatihah</button>
+                            <span>,</span>
+                            <button type="button" onclick="quickOpenAlFatihah()" class="underline decoration-emerald-300/60 hover:text-white font-semibold">1</button>
+                            <span>, atau</span>
+                            <button type="button" onclick="filterAndFillQuran('Al-Baqarah')" class="underline decoration-emerald-300/60 hover:text-white font-semibold">2:124</button>
+                            <span>untuk Al-Baqarah ayat 124</span>
                         </div>
                     </div>
+                </div>
+            </div>
 
-                    <div>
-                        <button type="submit" class="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all">
-                            Masuk
+            <!-- Main Content Area -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-6">
+                
+                <!-- Dismissible Interactive Hint Banner -->
+                <div id="quran-hint-banner" class="bg-emeraldMint border border-emerald-200/80 rounded-2xl px-4 py-3.5 mb-6 flex items-center justify-between gap-3 shadow-card">
+                    <div class="flex items-center gap-3 text-xs sm:text-sm text-emeraldDeep">
+                        <div class="w-6 h-6 rounded-full bg-emeraldDeep text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <p>
+                            <strong class="font-bold">Petunjuk Interaktif:</strong> Klik kartu <button onclick="navigateTo('surah-detail')" class="underline font-bold hover:text-emerald-700">Surah Al-Fatihah (No. 1)</button> atau ketik <em>"Al-Fatihah"</em> pada pencarian untuk membuka lembar rincian bacaan dan tafsir.
+                        </p>
+                    </div>
+                    <button onclick="document.getElementById('quran-hint-banner').classList.add('hidden')" class="text-emeraldDeep/60 hover:text-emeraldDeep p-1 rounded-lg">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Filter Tabs & Sort Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div class="inline-flex bg-slate-200/70 p-1 rounded-full">
+                        <button onclick="setQuranTab(this, 'surah')" class="quran-tab-btn px-5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-emeraldDeep shadow-sm transition-all">
+                            Surah
+                        </button>
+                        <button onclick="setQuranTab(this, 'juz')" class="quran-tab-btn px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                            Juz
+                        </button>
+                        <button onclick="setQuranTab(this, 'turun')" class="quran-tab-btn px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                            Urutan Turun
                         </button>
                     </div>
-                </form>
 
-                <div class="mt-6 border-t border-slate-100 pt-6">
-                    <p class="text-xs text-center text-slate-500">
-                        Tips Demo: Masukkan email & password bebas untuk masuk ke Dashboard.
-                    </p>
+                    <div class="flex items-center gap-2">
+                        <span id="surah-count-label" class="text-xs text-slate-500 hidden sm:inline">Menampilkan 12 Surah Utama</span>
+                        <select id="quran-sort" onchange="sortSurahList(this.value)" class="bg-white border border-slate-200 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:border-emeraldDeep cursor-pointer shadow-card">
+                            <option value="number">Urutan 1 - 12</option>
+                            <option value="az">Abjad A - Z</option>
+                        </select>
+                    </div>
                 </div>
+
+                <!-- Surah Cards Grid (3 Columns) -->
+                <div id="surah-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Empty State for Search -->
+                <div id="surah-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center my-4">
+                    <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="search-x" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800">Surah tidak ditemukan</h3>
+                    <p class="text-sm text-slate-500 mt-1">Coba kata kunci lain seperti "Al-Fatihah", "1", atau "Yusuf".</p>
+                    <button onclick="resetQuranSearch()" class="mt-4 px-4 py-2 rounded-full bg-emeraldMint text-emeraldDeep text-xs font-bold hover:bg-emerald-200 transition-colors">
+                        Tampilkan Semua Surah
+                    </button>
+                </div>
+
+                <!-- Bottom 3 Quick Highlight Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+                    <div onclick="showToast('Membuka penanda terakhir: QS. Al-Kahf Ayat 28 (Juz 15)')" class="bg-white hover:border-emerald-300 transition-all cursor-pointer rounded-2xl border border-slate-200/90 p-5 flex items-start gap-4 shadow-card">
+                        <div class="w-11 h-11 rounded-xl bg-emeraldMint text-emeraldDeep flex items-center justify-center shrink-0">
+                            <i data-lucide="bookmark" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400">TERAKHIR DIBACA</span>
+                            <h4 class="text-base font-bold text-slate-900 mt-0.5">Al-Kahf: Ayat 28</h4>
+                            <p class="text-xs font-semibold text-emerald-700 mt-1">Juz 15 • Hari ini, 05:42 WIB</p>
+                        </div>
+                    </div>
+
+                    <div onclick="showToast('Filter Tematik: 68 Dalil terkait Hukum & Muamalah tersedia')" class="bg-white hover:border-emerald-300 transition-all cursor-pointer rounded-2xl border border-slate-200/90 p-5 flex items-start gap-4 shadow-card">
+                        <div class="w-11 h-11 rounded-xl bg-emeraldMint text-emeraldDeep flex items-center justify-center shrink-0">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400">PENCARIAN TEMATIK</span>
+                            <h4 class="text-base font-bold text-slate-900 mt-0.5">Hukum & Muamalah</h4>
+                            <p class="text-xs font-semibold text-emerald-700 mt-1">68 Dalil terkait Riba & Perdagangan</p>
+                        </div>
+                    </div>
+
+                    <div onclick="navigateTo('surah-detail')" class="bg-white hover:border-emerald-300 transition-all cursor-pointer rounded-2xl border border-slate-200/90 p-5 flex items-start gap-4 shadow-card">
+                        <div class="w-11 h-11 rounded-xl bg-emeraldMint text-emeraldDeep flex items-center justify-center shrink-0">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400">TAFSIR RINGKAS</span>
+                            <h4 class="text-base font-bold text-slate-900 mt-0.5">Kemenag RI & Jalalain</h4>
+                            <p class="text-xs font-semibold text-emerald-700 mt-1">Tersedia per ayat dengan terjemahan lengkap</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 2: HALAMAN DETAIL SURAH AL-FATIHAH (IMAGE 1)     -->
+        <!-- ===================================================== -->
+        <section id="view-surah-detail" class="view-section hidden">
+            <!-- Dark Green Surah Header -->
+            <div class="islamic-hero-bg text-white pt-7 pb-20 px-4 sm:px-6">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Top Action & Display Controls -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <button onclick="navigateTo('quran-home')" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-white/15 transition-colors">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            Kembali ke Daftar Surah
+                        </button>
+
+                        <!-- Typography Controls -->
+                        <div class="flex items-center gap-2">
+                            <div class="inline-flex items-center bg-white/10 rounded-full p-1 border border-white/15">
+                                <button onclick="changeQuranFontSize(-3)" title="Perkecil Huruf Arab" class="px-2.5 py-1 text-xs font-bold hover:bg-white/20 rounded-full transition-colors">A-</button>
+                                <button onclick="changeQuranFontSize(3)" title="Perbesar Huruf Arab" class="px-2.5 py-1 text-xs font-bold hover:bg-white/20 rounded-full transition-colors">A+</button>
+                            </div>
+                            <button id="toggle-latin-btn" onclick="toggleQuranDisplay('latin')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emeraldMint text-emeraldDeep transition-colors flex items-center gap-1.5">
+                                <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+                                Latin
+                            </button>
+                            <button id="toggle-arti-btn" onclick="toggleQuranDisplay('arti')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emeraldMint text-emeraldDeep transition-colors flex items-center gap-1.5">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                Arti
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Surah Info & Arabic Calligraphy -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div>
+                            <div class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-200 mb-2">
+                                <span class="bg-emerald-500/25 border border-emerald-400/30 text-emerald-100 px-2.5 py-0.5 rounded-md font-bold tracking-wider">MAKKIYAH</span>
+                                <span>•</span>
+                                <span>7 Ayat</span>
+                                <span>•</span>
+                                <span>Surah ke-1</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Al-Fatihah</h1>
+                            <p class="text-sm text-emerald-100/85 mt-1">Pembuka (Ummul Qur'an / As-Sab'ul Matsani)</p>
+                        </div>
+
+                        <div class="bg-white/10 border border-white/15 backdrop-blur-sm rounded-2xl px-7 py-4 self-start sm:self-auto">
+                            <span class="font-arabic text-3xl sm:text-4xl text-white tracking-wide">سُورَةُ الْفَاتِحَةِ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Reading Area -->
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 -mt-12">
+                <!-- Overlapping Bismillah Card -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-soft p-6 sm:p-8 text-center mb-6">
+                    <div class="bg-[#F4F7FA] rounded-xl py-5 px-4">
+                        <p class="font-arabic text-2xl sm:text-3xl text-slate-800 font-bold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                        <p class="text-xs sm:text-sm italic text-slate-500 mt-2">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang</p>
+                    </div>
+                </div>
+
+                <!-- 7 Ayat Cards Container -->
+                <div id="fatihah-ayat-list" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Floating / Bottom Surah Navigation Bar -->
+                <div class="mt-8 bg-white rounded-full border border-slate-200 shadow-pill p-2.5 px-4 flex items-center justify-between gap-2">
+                    <button disabled class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 px-3 py-2 rounded-full cursor-not-allowed">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Surah Sebelumnya</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800">
+                        <span class="w-2 h-2 rounded-full bg-emeraldDeep"></span>
+                        <span>QS. Al-Fatihah</span>
+                        <span class="text-slate-400 font-normal">(1:1–7)</span>
+                    </div>
+
+                    <button onclick="showToast('Surah Berikutnya: QS. Al-Baqarah (286 Ayat)')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-emeraldMint hover:bg-emerald-200 text-emeraldDeep px-4 py-2 rounded-full transition-colors">
+                        <span>Surah Berikutnya: Al-Baqarah</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 3: HALAMAN UTAMA HADITS (IMAGE 5)                -->
+        <!-- ===================================================== -->
+        <section id="view-hadits-home" class="view-section hidden">
+            <!-- Hero Banner -->
+            <div class="islamic-hero-bg text-white pt-10 pb-14 px-4 sm:px-6">
+                <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                    <!-- Left Title -->
+                    <div class="max-w-xl">
+                        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-emerald-200 mb-3">
+                            <i data-lucide="library" class="w-3.5 h-3.5"></i>
+                            KUTUBUS SITTAH & INDUK
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Hadits</h1>
+                        <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+                            Baca koleksi hadits dari kitab-kitab induk lengkap dengan terjemah dan penjelasan sanad serta matan.
+                        </p>
+                    </div>
+
+                    <!-- Right Search Bar & Popular Chips -->
+                    <div class="w-full lg:max-w-lg">
+                        <form onsubmit="handleHaditsSearch(event)" class="bg-white rounded-full p-1.5 pl-4 flex items-center shadow-lg">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0 mr-2.5"></i>
+                            <input 
+                                id="hadits-home-search" 
+                                type="text" 
+                                placeholder="Cari hadits, misalnya minum berdiri atau Bukhari..." 
+                                class="w-full text-sm text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent"
+                            >
+                            <button type="submit" class="bg-emeraldDeep hover:bg-emeraldHover text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors shrink-0">
+                                Cari
+                            </button>
+                        </form>
+
+                        <!-- Popular Chips -->
+                        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                            <span class="text-emerald-100/80 font-medium">Populer:</span>
+                            <button type="button" onclick="searchHaditsQuery('Shahih Bukhari')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors">
+                                Shahih Bukhari
+                            </button>
+                            <button type="button" onclick="searchHaditsQuery('Shahih Muslim')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors">
+                                Shahih Muslim
+                            </button>
+                            <button type="button" onclick="searchHaditsQuery('Sunan Tirmidzi')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors">
+                                Sunan Tirmidzi
+                            </button>
+                            <button type="button" onclick="searchHaditsQuery('minum berdiri')" class="px-3.5 py-1 rounded-full bg-emeraldMint hover:bg-white text-emeraldDeep font-bold transition-colors inline-flex items-center gap-1 shadow-sm">
+                                <span>minum berdiri</span>
+                                <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Kitab Grid Content -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-7">
+                <!-- Tabs & Count -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div class="inline-flex bg-slate-200/70 p-1 rounded-full">
+                        <button onclick="setHaditsTab(this)" class="hadits-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-emeraldDeep shadow-sm flex items-center gap-2">
+                            <span>Kitab Induk</span>
+                            <span class="text-[11px] bg-emeraldMint text-emeraldDeep px-2 py-0.5 rounded-full">14</span>
+                        </button>
+                        <button onclick="setHaditsTab(this)" class="hadits-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-2">
+                            <span>Arba'in</span>
+                            <span class="text-[11px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">8</span>
+                        </button>
+                        <button onclick="setHaditsTab(this)" class="hadits-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900">
+                            Tematik
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Menampilkan 9 Kitab Rujukan Utama</span>
+                    </div>
+                </div>
+
+                <!-- 9 Hadith Books Grid (3 Columns) -->
+                <div id="hadith-books-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Standardization Info Banner -->
+                <div class="mt-8 bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-card">
+                    <div class="flex items-start sm:items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-emeraldMint text-emeraldDeep flex items-center justify-center shrink-0">
+                            <i data-lucide="badge-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm sm:text-base font-bold text-slate-900">Standardisasi Takhrij & Penomoran Hadits</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Penomoran hadits merujuk pada standar Al-Alami dan Fathul Bari dengan verifikasi sanad mutawatir & shahih.</p>
+                        </div>
+                    </div>
+                    <button onclick="showToast('Metodologi Takhrij: Mengacu pada standar Al-Alami, Fuad Abdul Baqi, & Fathul Bari')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emeraldDeep hover:text-emerald-700 shrink-0 self-end sm:self-center">
+                        <span>Pelajari Metodologi</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 4: HASIL PENCARIAN HADITS "MINUM BERDIRI" (IMG 6)-->
+        <!-- ===================================================== -->
+        <section id="view-hadits-search" class="view-section hidden">
+            <!-- Hero Header -->
+            <div class="islamic-hero-bg text-white pt-6 pb-10 px-4 sm:px-6">
+                <div class="max-w-6xl mx-auto">
+                    <!-- Breadcrumb -->
+                    <nav class="flex items-center gap-2 text-xs text-emerald-200/80 mb-4">
+                        <button onclick="navigateTo('quran-home')" class="hover:text-white flex items-center gap-1">
+                            <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                            Beranda
+                        </button>
+                        <span>›</span>
+                        <button onclick="navigateTo('hadits-home')" class="hover:text-white">Hadits</button>
+                        <span>›</span>
+                        <span class="text-white font-semibold">Hasil Pencarian</span>
+                    </nav>
+
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 px-3 py-1 rounded-full text-[11px] font-bold text-emerald-200 mb-2">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                Penelusuran Nash Terverifikasi
+                            </span>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Pencarian Hadits</h1>
+                            <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">
+                                Menampilkan <span class="underline font-bold">12 hasil</span> untuk <em id="search-query-display" class="font-semibold text-white">"minum berdiri"</em> di seluruh kutubus sittah dan musnad.
+                            </p>
+                        </div>
+
+                        <!-- Search Box -->
+                        <div class="w-full lg:max-w-md">
+                            <form onsubmit="handleHaditsSearchPageSubmit(event)" class="bg-white rounded-full p-1.5 pl-4 flex items-center shadow-lg">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 mr-2.5 shrink-0"></i>
+                                <input id="hadits-result-search-input" type="text" value="minum berdiri" class="w-full text-sm font-medium text-slate-800 focus:outline-none">
+                                <button type="button" onclick="document.getElementById('hadits-result-search-input').value=''" class="text-slate-400 hover:text-slate-600 px-2">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                                <button type="submit" class="bg-emeraldDeep hover:bg-emeraldHover text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full transition-colors inline-flex items-center gap-1.5 shrink-0">
+                                    <span>Cari</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </form>
+                            <div class="mt-2 text-[11px] text-emerald-100/80 px-2 flex flex-wrap gap-2">
+                                <span>Rekomendasi kata kunci:</span>
+                                <button type="button" onclick="searchHaditsQuery('adab makan')" class="underline hover:text-white">adab makan</button>
+                                <span>•</span>
+                                <button type="button" onclick="searchHaditsQuery('air zamzam')" class="underline hover:text-white">air zamzam</button>
+                                <span>•</span>
+                                <button type="button" onclick="navigateTo('hadits-detail')" class="underline hover:text-white">HR. Muslim 2024</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Pills -->
+                    <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-2">
+                        <button onclick="filterSearchResults('all', this)" class="search-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-emeraldDeep shadow-sm flex items-center gap-1.5">
+                            <span>Semua Kitab</span>
+                            <span class="bg-emeraldMint text-emeraldDeep px-1.5 py-0.2 rounded-full text-[10px]">12</span>
+                        </button>
+                        <button onclick="filterSearchResults('muslim', this)" class="search-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center gap-1.5">
+                            <span>Shahih Muslim</span>
+                            <span class="bg-white/20 px-1.5 rounded-full text-[10px]">4</span>
+                        </button>
+                        <button onclick="filterSearchResults('bukhari', this)" class="search-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center gap-1.5">
+                            <span>Shahih Bukhari</span>
+                            <span class="bg-white/20 px-1.5 rounded-full text-[10px]">2</span>
+                        </button>
+                        <button onclick="filterSearchResults('tirmidzi', this)" class="search-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center gap-1.5">
+                            <span>Sunan Tirmidzi</span>
+                            <span class="bg-white/20 px-1.5 rounded-full text-[10px]">3</span>
+                        </button>
+                        <span class="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-100 text-xs font-semibold">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                            Derajat: Shahih Saja
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Results Body -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-6">
+                <!-- Quick Guide Banner -->
+                <div id="syarah-guide-banner" class="bg-emeraldMint border border-emerald-200/80 rounded-2xl px-4 py-3 mb-6 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 text-xs sm:text-sm text-emeraldDeep">
+                        <div class="w-7 h-7 rounded-lg bg-emeraldDeep text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <p>
+                            <strong class="font-bold">Panduan Akses Cepat Syarah:</strong> Klik kartu utama <button onclick="navigateTo('hadits-detail')" class="font-bold underline">"Larangan Minum Sambil Berdiri (HR. Muslim no. 2024)"</button> untuk membuka halaman komprehensif takhrij hadits, sanad, dan syarah para ulama mazhab.
+                        </p>
+                    </div>
+                    <button onclick="document.getElementById('syarah-guide-banner').classList.add('hidden')" class="text-xs font-semibold text-emeraldDeep/70 hover:text-emeraldDeep shrink-0">
+                        Tutup ✕
+                    </button>
+                </div>
+
+                <!-- 2-Column Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- Left Column: List of Hadith Results (8 cols) -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2.5">
+                                <h2 class="text-lg font-extrabold text-slate-900">Daftar Nash Hadits</h2>
+                                <span class="bg-emeraldMint text-emeraldDeep text-xs font-bold px-2.5 py-0.5 rounded-full">12 Nash</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-slate-500">
+                                <span>Urutkan:</span>
+                                <select class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 font-semibold text-slate-700 focus:outline-none">
+                                    <option>Paling Relevan</option>
+                                    <option>Derajat Tertinggi</option>
+                                    <option>Nomor Kitab</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Result Card 1: HR. Muslim no. 2024 (Primary Highlighted Card) -->
+                        <article data-kitab="muslim" class="hadith-result-card bg-white rounded-2xl border-2 border-emerald-500/40 hover:border-emeraldDeep transition-all p-5 sm:p-6 shadow-soft">
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 text-xs mb-1.5">
+                                        <span class="inline-flex items-center gap-1 bg-emeraldMint text-emeraldDeep font-bold px-2.5 py-0.5 rounded-full">
+                                            <i data-lucide="check-circle-2" class="w-3 h-3"></i> Shahih
+                                        </span>
+                                        <span class="text-slate-400">•</span>
+                                        <span class="font-bold text-emerald-700">Shahih Muslim</span>
+                                        <span class="text-slate-400">•</span>
+                                        <span class="text-slate-500">Nomor Hadits 2024</span>
+                                    </div>
+                                    <h3 onclick="navigateTo('hadits-detail')" class="text-base sm:text-lg font-extrabold text-slate-900 hover:text-emeraldDeep cursor-pointer transition-colors">
+                                        Larangan Minum Sambil Berdiri — HR. Muslim no. 2024
+                                    </h3>
+                                    <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5">
+                                        <i data-lucide="book" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        Kitab Al-Asyribah (Minuman) • Bab Larangan Minum Sambil Berdiri
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="copyText('عَنْ أَنَسٍ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَنَّهُ نَهَى أَنْ يَشْرَبَ الرَّجُلُ قَائِمًا (HR. Muslim no. 2024)')" title="Salin Matan" class="p-2 rounded-lg text-slate-400 hover:text-emeraldDeep hover:bg-emeraldMint/50">
+                                        <i data-lucide="copy" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="showToast('HR. Muslim no. 2024 disimpan ke Penanda')" title="Simpan" class="p-2 rounded-lg text-slate-400 hover:text-emeraldDeep hover:bg-emeraldMint/50">
+                                        <i data-lucide="bookmark" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Arabic Box with Highlight -->
+                            <div onclick="navigateTo('hadits-detail')" class="bg-[#F8FAFC] hover:bg-emeraldMint/25 cursor-pointer rounded-xl p-4 sm:p-5 my-4 text-right border border-slate-100 transition-colors">
+                                <p dir="rtl" class="font-arabic text-2xl sm:text-[26px] text-slate-900">
+                                    عَنْ أَنَسٍ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَنَّهُ <span class="bg-emeraldMint text-emeraldDeep px-2 py-0.5 rounded-md">نَهَى أَنْ يَشْرَبَ الرَّجُلُ قَائِمًا</span>
+                                </p>
+                            </div>
+
+                            <!-- Translation -->
+                            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">TERJEMAHAN:</span>
+                                <p>
+                                    "Dari Anas bin Malik radhiyallahu 'anhu, dari Nabi shallallahu 'alaihi wa sallam, bahwasanya beliau melarang seseorang <mark class="bg-emeraldMint text-emeraldDeep font-semibold px-1 rounded">minum</mark> sambil <mark class="bg-emeraldMint text-emeraldDeep font-semibold px-1 rounded">berdiri</mark>."
+                                </p>
+                                <p class="text-xs italic text-slate-500 mt-1.5">
+                                    Qatadah berkata: "Kami bertanya kepada Anas: 'Bagaimana dengan makan?' Anas menjawab: 'Hal itu lebih buruk atau lebih keji.'"
+                                </p>
+                            </div>
+
+                            <!-- Card Footer Actions -->
+                            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                                <span class="text-xs text-slate-500 flex items-center gap-1.5">
+                                    <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                    Syarah Shahih Muslim An-Nawawi Jilid 13
+                                </span>
+                                <div class="flex items-center gap-2 ml-auto">
+                                    <button onclick="openReportForm('Shahih Muslim – No. 2024 (Larangan Minum Sambil Berdiri)')" class="px-3 py-2 rounded-full text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors inline-flex items-center gap-1">
+                                        <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                                        Lapor Kesalahan
+                                    </button>
+                                    <button onclick="navigateTo('hadits-detail')" class="bg-emeraldDeep hover:bg-emeraldHover text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition-colors inline-flex items-center gap-1.5 shadow-sm">
+                                        <span>Baca Hadits Lengkap & Syarah</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Result Card 2: HR. Bukhari no. 1637 -->
+                        <article data-kitab="bukhari" class="hadith-result-card bg-white rounded-2xl border border-slate-200/90 hover:border-emerald-300 transition-all p-5 sm:p-6 shadow-card">
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 text-xs mb-1.5">
+                                        <span class="inline-flex items-center gap-1 bg-emeraldMint text-emeraldDeep font-bold px-2.5 py-0.5 rounded-full">
+                                            <i data-lucide="check-circle-2" class="w-3 h-3"></i> Shahih
+                                        </span>
+                                        <span class="text-slate-400">•</span>
+                                        <span class="font-bold text-emerald-700">Shahih Bukhari</span>
+                                        <span class="text-slate-400">•</span>
+                                        <span class="text-slate-500">Nomor Hadits 1637</span>
+                                    </div>
+                                    <h3 onclick="navigateTo('hadits-detail')" class="text-base sm:text-lg font-extrabold text-slate-900 hover:text-emeraldDeep cursor-pointer">
+                                        Pengecualian dan Kekhususan Minum Air Zamzam Sambil Berdiri — HR. Bukhari no. 1637
+                                    </h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Kitab Al-Hajj • Bab Minum Air Zamzam Sambil Berdiri</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#F8FAFC] rounded-xl p-4 my-3 text-right border border-slate-100">
+                                <p dir="rtl" class="font-arabic text-xl sm:text-2xl text-slate-900">
+                                    عَنِ ابْنِ عَبَّاسٍ قَالَ: سَقَيْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مِنْ زَمْزَمَ <span class="bg-emeraldMint text-emeraldDeep px-2 py-0.5 rounded-md">فَشَرِبَ وَهُوَ قَائِمٌ</span>
+                                </p>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                "Dari Ibnu Abbas radhiyallahu 'anhuma berkata: Aku memberi <mark class="bg-emeraldMint text-emeraldDeep font-semibold px-1 rounded">minum</mark> kepada Rasulullah shallallahu 'alaihi wa sallam dari air zamzam, maka beliau meminumnya sambil <mark class="bg-emeraldMint text-emeraldDeep font-semibold px-1 rounded">berdiri</mark>."
+                            </p>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                                <span class="italic text-slate-500">Takhrij: Disepakati Bukhari & Muslim (Muttafaqun 'Alaih)</span>
+                                <button onclick="navigateTo('hadits-detail')" class="font-bold text-emeraldDeep hover:underline">Rincian Syarah Fathul Bari →</button>
+                            </div>
+                        </article>
+
+                        <!-- Result Card 3: HR. Muslim no. 2026 -->
+                        <article data-kitab="muslim" class="hadith-result-card bg-white rounded-2xl border border-slate-200/90 hover:border-emerald-300 transition-all p-5 sm:p-6 shadow-card">
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 text-xs mb-1.5">
+                                        <span class="inline-flex items-center gap-1 bg-emeraldMint text-emeraldDeep font-bold px-2.5 py-0.5 rounded-full">
+                                            <i data-lucide="check-circle-2" class="w-3 h-3"></i> Shahih
+                                        </span>
+                                        <span class="text-slate-400">•</span>
+                                        <span class="font-bold text-emerald-700">Shahih Muslim</span>
+                                        <span class="text-slate-400">•</span>
+                                        <span class="text-slate-500">Nomor Hadits 2026</span>
+                                    </div>
+                                    <h3 onclick="navigateTo('hadits-detail')" class="text-base sm:text-lg font-extrabold text-slate-900 hover:text-emeraldDeep cursor-pointer">
+                                        Anjuran Memuntahkan Minuman Bagi yang Lupa Minum Berdiri — HR. Muslim no. 2026
+                                    </h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Kitab Al-Asyribah • Bab Karahah Syurbil Qaim</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#F8FAFC] rounded-xl p-4 my-3 text-right border border-slate-100">
+                                <p dir="rtl" class="font-arabic text-xl sm:text-2xl text-slate-900">
+                                    عَنْ أَبِي هُرَيْرَةَ أَنَّ رَسُولَ اللَّهِ قَالَ: <span class="bg-emeraldMint text-emeraldDeep px-2 py-0.5 rounded-md">لَا يَشْرَبَنَّ أَحَدٌ مِنْكُمْ قَائِمًا</span> فَمَنْ نَسِيَ فَلْيَسْتَقِئْ
+                                </p>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                "Dari Abu Hurairah radhiyallahu 'anhu, Rasulullah shallallahu 'alaihi wa sallam bersabda: 'Jangan sekali-kali salah seorang di antara kalian <mark class="bg-emeraldMint text-emeraldDeep font-semibold px-1 rounded">minum</mark> sambil <mark class="bg-emeraldMint text-emeraldDeep font-semibold px-1 rounded">berdiri</mark>. Barang siapa yang lupa, hendaklah ia memuntahkannya.'"
+                            </p>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                                <span class="text-slate-500">Derajat: Shahih Lighairihi • Jalur Abu Shalih</span>
+                                <button onclick="navigateTo('hadits-detail')" class="font-bold text-emeraldDeep hover:underline">Rincian Riwayat →</button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Right Sidebar (4 cols) -->
+                    <aside class="lg:col-span-4 space-y-5">
+                        <!-- Kompromi Fiqih Card -->
+                        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-card">
+                            <div class="flex items-start gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-emeraldMint text-emeraldDeep flex items-center justify-center shrink-0">
+                                    <i data-lucide="scale" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-extrabold text-slate-900">Kompromi Fiqih (Al-Jam'u)</h3>
+                                    <p class="text-[11px] text-slate-500">Ijma' Ulama atas Hadits yang Tampak Kontradiktif</p>
+                                </div>
+                            </div>
+                            <div class="bg-[#F8FAFC] rounded-xl p-4 text-xs text-slate-700 leading-relaxed border border-slate-100">
+                                <p class="font-bold text-slate-900 mb-1.5">Imam An-Nawawi <em>rahimahullah</em> menjelaskan dalam <em>Syarah Shahih Muslim</em>:</p>
+                                <p class="italic text-slate-600">
+                                    "Larangan minum berdiri dimaknai sebagai <strong>Makruh Tanzih</strong> (bukan haram mutlak). Sedangkan perbuatan Nabi SAW minum berdiri menunjukkan kebolehan (jawaz) jika dalam keadaan darurat atau uzur."
+                                </p>
+                                <p class="text-[11px] text-slate-400 mt-2">Referensi: Kitab Riyadhus Shalihin Bab 116.</p>
+                            </div>
+                            <button onclick="navigateTo('hadits-detail')" class="w-full mt-3 py-2.5 rounded-xl border border-slate-200 hover:border-emeraldDeep text-xs font-bold text-emeraldDeep transition-colors flex items-center justify-center gap-1.5">
+                                <span>Pelajari Kaidah Fiqih Terkait</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <!-- Distribusi Kitab Card -->
+                        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-card">
+                            <h3 class="text-sm font-extrabold text-slate-900 mb-4">Distribusi Kitab</h3>
+                            <div class="space-y-3 text-xs">
+                                <div class="flex items-center justify-between">
+                                    <span class="flex items-center gap-2 font-semibold text-slate-700"><span class="w-2 h-2 rounded-full bg-emeraldDeep"></span> Shahih Muslim</span>
+                                    <span class="bg-emeraldMint text-emeraldDeep font-bold px-2.5 py-0.5 rounded-full">4 Hadits</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="flex items-center gap-2 font-semibold text-slate-700"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Sunan Tirmidzi</span>
+                                    <span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded-full">3 Hadits</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="flex items-center gap-2 font-semibold text-slate-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Shahih Bukhari</span>
+                                    <span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded-full">2 Hadits</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="flex items-center gap-2 font-semibold text-slate-700"><span class="w-2 h-2 rounded-full bg-slate-400"></span> Sunan Abu Daud</span>
+                                    <span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded-full">2 Hadits</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="flex items-center gap-2 font-semibold text-slate-700"><span class="w-2 h-2 rounded-full bg-slate-300"></span> Musnad Ahmad</span>
+                                    <span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded-full">1 Hadits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Koleksi Shahih Muslim Promo Card -->
+                        <div class="islamic-hero-bg rounded-2xl p-5 text-white shadow-soft">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Kitab Induk Hadits</span>
+                            <h3 class="text-lg font-extrabold mt-1">Koleksi Shahih Muslim</h3>
+                            <p class="text-xs text-emerald-100/85 mt-1.5 leading-relaxed">
+                                Jelajahi 5.362 hadits otentik yang dikumpulkan oleh Imam Muslim dengan sanad bersambung tanpa cacat.
+                            </p>
+                            <button onclick="navigateTo('hadits-home')" class="mt-4 w-full bg-white text-emeraldDeep hover:bg-emeraldMint text-xs font-bold py-2.5 px-4 rounded-xl transition-colors flex items-center justify-between">
+                                <span>Buka Seluruh Bab Minuman</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 5: DETAIL HADITS LARANGAN MINUM BERDIRI (IMAGE 2)-->
+        <!-- ===================================================== -->
+        <section id="view-hadits-detail" class="view-section hidden">
+            <!-- Dark Green Top Header -->
+            <div class="islamic-hero-bg text-white pt-6 pb-20 px-4 sm:px-6">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <button onclick="navigateTo('hadits-search')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-100 hover:text-white transition-colors">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            Kembali ke Hasil Pencarian
+                        </button>
+                        <span class="text-xs text-emerald-200/90 font-medium">Kitab ke-36: Minuman • Bab ke-21</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+                                <i data-lucide="book-open" class="w-5 h-5 text-emerald-200"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-emerald-200 font-semibold">Shahih Muslim • No. 2024</span>
+                                <p class="text-sm font-bold text-white">Kitab Al-Asyribah</p>
+                            </div>
+                        </div>
+
+                        <!-- Top Quick Action Buttons -->
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyFullHadith()" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold px-3.5 py-2 rounded-full transition-colors">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                Salin
+                            </button>
+                            <button onclick="shareCurrentDalil('Hadits Larangan Minum Sambil Berdiri (HR. Muslim no. 2024)')" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold px-3.5 py-2 rounded-full transition-colors">
+                                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                                Bagikan
+                            </button>
+                            <button onclick="openReportForm('Shahih Muslim – No. 2024 (Larangan Minum Sambil Berdiri)')" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-rose-500/30 border border-white/15 text-xs font-semibold px-3.5 py-2 rounded-full transition-colors">
+                                <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                                Lapor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overlapping Main Detail White Card -->
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 -mt-12">
+                <div class="bg-white rounded-3xl border border-slate-200/90 shadow-soft p-6 sm:p-9">
+                    
+                    <!-- Meta Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+                        <span class="inline-flex items-center gap-1.5 text-emerald-700 font-bold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            Rujukan Utama Nash Sunnah Nabawiyyah
+                        </span>
+                        <span class="text-slate-400 flex items-center gap-1">
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                            Dibaca 14.820 kali
+                        </span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Larangan Minum Sambil Berdiri
+                    </h1>
+
+                    <!-- Sanad Chain Box -->
+                    <div class="mt-4 bg-[#F8FAFC] border border-slate-200/70 rounded-xl p-3.5 text-xs">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="git-commit-horizontal" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            JALUR RANTAI SANAD / SILSILAH PERIWAYATAN:
+                        </div>
+                        <p class="text-slate-700 font-medium leading-relaxed">
+                            Abu Bakar bin Abi Syaibah <span class="text-emerald-600 mx-1">→</span> Waki' <span class="text-emerald-600 mx-1">→</span> Al-A'masy <span class="text-emerald-600 mx-1">→</span> Abu Shalih <span class="text-emerald-600 mx-1">→</span> <strong class="text-emeraldDeep">Anas bin Malik رضي الله عنه</strong>
+                        </p>
+                    </div>
+
+                    <!-- Matan Asli Box -->
+                    <div class="mt-6 bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-5 sm:p-7">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-semibold text-slate-500">Matan Asli (Al-Hadits):</span>
+                            <button onclick="toggleHadithFontSize()" class="text-xs font-bold text-emeraldDeep hover:underline flex items-center gap-1">
+                                <span class="font-serif">Tr</span> Ubah Ukuran Huruf
+                            </button>
+                        </div>
+
+                        <p id="hadith-detail-arabic" dir="rtl" class="font-arabic text-2xl sm:text-4xl text-center text-slate-900 py-3 transition-all">
+                            عَنْ أَنَسٍ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَنَّهُ نَهَى أَنْ يَشْرَبَ الرَّجُلُ قَائِمًا
+                        </p>
+
+                        <div class="mt-5 pt-4 border-t border-slate-200/70">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">TRANSLITERASI:</span>
+                            <p class="text-xs sm:text-sm italic text-slate-600">
+                                "An Anasin 'anin-nabiyyi shallallāhu 'alaihi wa sallama annahu nahā an yasyrabar-rajulu qā'imā."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Terjemahan Bahasa Indonesia -->
+                    <div class="mt-6">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">TERJEMAHAN BAHASA INDONESIA:</span>
+                        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 text-sm sm:text-base text-slate-800 leading-relaxed">
+                            "Dari Anas <em>(semoga Allah meridhoinya)</em>, dari Nabi shallallahu 'alaihi wa sallam, bahwasanya beliau <strong class="text-emeraldDeep">melarang seseorang minum sambil berdiri</strong>."
+                        </div>
+                    </div>
+
+                    <!-- Fikih & Penjelasan Hadits Callout (Syarah An-Nawawi) -->
+                    <div class="mt-6 bg-emeraldMint/65 border border-emerald-200/80 rounded-2xl p-5 sm:p-6">
+                        <div class="flex items-start gap-3 mb-3">
+                            <div class="w-9 h-9 rounded-xl bg-emeraldDeep text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-emeraldDeep">Fikih & Penjelasan Hadits (Syarah An-Nawawi)</h3>
+                                <p class="text-xs text-emerald-800/80">Syarah Shahih Muslim Jilid 13, Hal. 195</p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Imam An-Nawawi <em>rahimahullah</em> menjelaskan bahwa larangan dalam hadits ini berstatus <strong class="text-emeraldDeep">makruh tanzih</strong> (dianjurkan dihindari namun tidak sampai berdosa bila ditinggalkan), sebagai adab kesehatan tubuh dan kebiasaan utama Baginda Rasulullah ﷺ yang senantiasa duduk saat menikmati minuman.
+                        </p>
+
+                        <!-- Sub-box Pengecualian Kondisi -->
+                        <div class="mt-4 bg-white/90 rounded-xl p-3.5 border border-emerald-200/70 flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
+                            <i data-lucide="info" class="w-4 h-4 text-emeraldDeep shrink-0 mt-0.5"></i>
+                            <p>
+                                <strong class="text-slate-900">Pengecualian Kondisi:</strong> Dibolehkan minum berdiri apabila terdapat hajat darurat, tempat yang sempit, atau saat mengonsumsi air Zamzam serta sisa wudhu sebagaimana yang dicontohkan dalam riwayat Sayyidina Ali bin Abi Thalib dan Ibnu Abbas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action Row -->
+                    <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button onclick="copyFullHadith()" class="bg-emeraldDeep hover:bg-emeraldHover text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full transition-colors inline-flex items-center gap-2 shadow-sm">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                Salin Dalil Lengkap
+                            </button>
+                            <button onclick="shareCurrentDalil('Hadits Larangan Minum Sambil Berdiri (HR. Muslim no. 2024)')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full transition-colors inline-flex items-center gap-2">
+                                <i data-lucide="share-2" class="w-4 h-4"></i>
+                                Bagikan
+                            </button>
+                        </div>
+
+                        <button onclick="openReportForm('Shahih Muslim – No. 2024 (Larangan Minum Sambil Berdiri)')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 text-xs font-bold px-4 py-2.5 rounded-full transition-colors inline-flex items-center gap-1.5">
+                            <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                            Lapor Kesalahan Teks / Syarah
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Previous & Next Hadith Navigation -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                    <button onclick="showToast('Memuat Shahih Muslim No. 2023: Anjuran Membaca Bismillah Sebelum Minum')" class="bg-white hover:border-emeraldDeep transition-all rounded-2xl border border-slate-200/90 p-4 text-left flex items-center gap-3.5 shadow-card">
+                        <div class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">HADITS SEBELUMNYA</span>
+                            <h4 class="text-sm font-extrabold text-slate-900">Shahih Muslim No. 2023</h4>
+                            <p class="text-xs text-slate-500">Anjuran Membaca Bismillah Sebelum Minum</p>
+                        </div>
+                    </button>
+
+                    <button onclick="showToast('Memuat Shahih Muslim No. 2025: Keringanan Minum Sambil Berdiri Pada Kondisi Tertentu')" class="bg-white hover:border-emeraldDeep transition-all rounded-2xl border border-slate-200/90 p-4 text-right flex items-center justify-end gap-3.5 shadow-card">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">HADITS SELANJUTNYA</span>
+                            <h4 class="text-sm font-extrabold text-slate-900">Shahih Muslim No. 2025</h4>
+                            <p class="text-xs text-slate-500">Keringanan Minum Sambil Berdiri Pada Kondisi Tertentu</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Dalil Terkait Adab Minum & Makanan -->
+                <div class="mt-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Dalil Terkait Adab Minum & Makanan</h3>
+                            <p class="text-xs text-slate-500">Koleksi hadits dan ayat Al-Qur'an dengan topik semakna</p>
+                        </div>
+                        <button onclick="navigateTo('hadits-search')" class="text-xs font-bold text-emeraldDeep hover:underline">Lihat Semua Topik →</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div onclick="navigateTo('hadits-search')" class="bg-white hover:border-emerald-300 cursor-pointer rounded-2xl border border-slate-200/90 p-4 shadow-card flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] mb-1.5">
+                                    <span class="font-bold text-emerald-700">Shahih Bukhari • 5631</span>
+                                    <span class="bg-emeraldMint text-emeraldDeep font-bold px-2 py-0.5 rounded-full">Shahih</span>
+                                </div>
+                                <h4 class="text-sm font-extrabold text-slate-900">Bernafas Tiga Kali Saat Minum</h4>
+                                <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Rasulullah ﷺ bernafas sebanyak tiga kali di luar wadah ketika sedang minum.</p>
+                            </div>
+                            <span class="text-xs font-bold text-emeraldDeep mt-4 inline-flex items-center justify-between">Baca Selengkapnya <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                        </div>
+
+                        <div onclick="navigateTo('hadits-search')" class="bg-white hover:border-emerald-300 cursor-pointer rounded-2xl border border-slate-200/90 p-4 shadow-card flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] mb-1.5">
+                                    <span class="font-bold text-emerald-700">Sunan Abu Daud • 3717</span>
+                                    <span class="bg-emeraldMint text-emeraldDeep font-bold px-2 py-0.5 rounded-full">Shahih</span>
+                                </div>
+                                <h4 class="text-sm font-extrabold text-slate-900">Larangan Meniup Minuman Panas</h4>
+                                <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Nabi ﷺ melarang seseorang bernafas di dalam bejana air atau meniup ke dalamnya.</p>
+                            </div>
+                            <span class="text-xs font-bold text-emeraldDeep mt-4 inline-flex items-center justify-between">Baca Selengkapnya <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                        </div>
+
+                        <div onclick="navigateTo('quran-home')" class="bg-white hover:border-emerald-300 cursor-pointer rounded-2xl border border-slate-200/90 p-4 shadow-card flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] mb-1.5">
+                                    <span class="font-bold text-emerald-700">QS. Al-A'raf • Ayat 31</span>
+                                    <span class="bg-slate-100 text-slate-700 font-bold px-2 py-0.5 rounded-full">Al-Qur'an</span>
+                                </div>
+                                <h4 class="text-sm font-extrabold text-slate-900">Adab Makan & Minum Tanpa Berlebihan</h4>
+                                <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">"Makan dan minumlah, dan janganlah berlebih-lebihan. Sesungguhnya Allah tidak menyukai orang..."</p>
+                            </div>
+                            <span class="text-xs font-bold text-emeraldDeep mt-4 inline-flex items-center justify-between">Tafsir Ayat <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 6: FORMULIR LAPOR KESALAHAN (IMAGE 3)            -->
+        <!-- ===================================================== -->
+        <section id="view-lapor" class="view-section hidden">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-6">
+                
+                <!-- Top Sub-nav -->
+                <div class="flex items-center justify-between gap-4 mb-6">
+                    <button onclick="goBackFromReport()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-emeraldDeep transition-colors">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        Kembali ke Halaman Dalil
+                    </button>
+                    <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 text-slate-700 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-card">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emeraldDeep"></i>
+                        Verifikasi Syar'i Mandiri
+                    </span>
+                </div>
+
+                <!-- Main Form Card -->
+                <div class="bg-white rounded-3xl border border-slate-200/90 shadow-soft p-6 sm:p-9">
+                    
+                    <!-- Form Header -->
+                    <div class="flex items-start gap-4 pb-6 border-b border-slate-100">
+                        <div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="file-warning" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block bg-emeraldMint text-emeraldDeep text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md mb-1">
+                                • INTEGRITAS NASH & TERJEMAH
+                            </span>
+                            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Formulir Lapor Kesalahan Dalil & Terjemahan</h1>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                                Bantu kami menjaga kesahihan dan ketepatan teks ayat Al-Qur'an, matan hadits, serta performa website. Setiap laporan diteliti secara amanah oleh tim teknis & dewan pakar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="report-form" onsubmit="submitReportForm(event)" class="mt-6 space-y-6">
+                        
+                        <!-- 1. Kategori Kesalahan -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2.5">
+                                <label class="text-xs sm:text-sm font-bold text-slate-900">1. Kategori Kesalahan <span class="text-rose-500">*</span></label>
+                                <span class="text-[11px] text-slate-400">Pilih satu yang paling relevan</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <!-- Option 1 -->
+                                <label class="report-cat-card cursor-pointer rounded-2xl border-2 border-emeraldDeep bg-emeraldMint/30 p-3.5 flex items-start gap-3 transition-all">
+                                    <input type="radio" name="reportCategory" value="Salah Ketik Teks Arab" checked onchange="updateReportCategoryUI(this)" class="mt-1 accent-emeraldDeep">
+                                    <div>
+                                        <span class="block text-xs sm:text-sm font-bold text-slate-900">Salah Ketik Teks Arab</span>
+                                        <span class="block text-[11px] text-slate-500 mt-0.5">Harakat, tanda waqaf, atau matan kata rasm Utsmani.</span>
+                                    </div>
+                                </label>
+
+                                <!-- Option 2 -->
+                                <label class="report-cat-card cursor-pointer rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:border-emerald-300 p-3.5 flex items-start gap-3 transition-all">
+                                    <input type="radio" name="reportCategory" value="Terjemahan Kurang Tepat / Bias" onchange="updateReportCategoryUI(this)" class="mt-1 accent-emeraldDeep">
+                                    <div>
+                                        <span class="block text-xs sm:text-sm font-bold text-slate-900">Terjemahan Kurang Tepat / Bias</span>
+                                        <span class="block text-[11px] text-slate-500 mt-0.5">Redaksi Bahasa Indonesia melenceng dari konteks tafsir.</span>
+                                    </div>
+                                </label>
+
+                                <!-- Option 3 -->
+                                <label class="report-cat-card cursor-pointer rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:border-emerald-300 p-3.5 flex items-start gap-3 transition-all">
+                                    <input type="radio" name="reportCategory" value="Derajat / Penomoran Hadits" onchange="updateReportCategoryUI(this)" class="mt-1 accent-emeraldDeep">
+                                    <div>
+                                        <span class="block text-xs sm:text-sm font-bold text-slate-900">Derajat / Penomoran Hadits</span>
+                                        <span class="block text-[11px] text-slate-500 mt-0.5">Ketidaksesuaian indeks (Fathul Bari / Kutubus Sittah) atau takhrij.</span>
+                                    </div>
+                                </label>
+
+                                <!-- Option 4 -->
+                                <label class="report-cat-card cursor-pointer rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:border-emerald-300 p-3.5 flex items-start gap-3 transition-all">
+                                    <input type="radio" name="reportCategory" value="Masalah Teknis / Bug Website" onchange="updateReportCategoryUI(this)" class="mt-1 accent-emeraldDeep">
+                                    <div>
+                                        <span class="block text-xs sm:text-sm font-bold text-slate-900">Masalah Teknis / Bug Website</span>
+                                        <span class="block text-[11px] text-slate-500 mt-0.5">Gagal menyalin, font rusak, fitur pencarian error, atau tampilan bermasalah.</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 2. Rujukan Dalil / Lokasi Kesalahan -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="report-location" class="text-xs sm:text-sm font-bold text-slate-900">2. Rujukan Dalil / Lokasi Kesalahan <span class="text-rose-500">*</span></label>
+                                <span class="inline-flex items-center gap-1 bg-emeraldMint text-emeraldDeep text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                                    <i data-lucide="sparkles" class="w-3 h-3"></i> Terdeteksi otomatis dari halaman baca
+                                </span>
+                            </div>
+
+                            <div class="relative flex items-center bg-[#F4F7FA] border border-slate-200 rounded-xl px-3.5 py-2.5 focus-within:border-emeraldDeep focus-within:bg-white transition-colors">
+                                <i data-lucide="book-open" class="w-4 h-4 text-emeraldDeep mr-2.5 shrink-0"></i>
+                                <input 
+                                    id="report-location" 
+                                    type="text" 
+                                    required
+                                    value="Shahih Muslim – No. 2024 (Larangan Minum Sambil Berdiri)" 
+                                    placeholder="Contoh: QS. Al-Fatihah Ayat 7, HR. Muslim No. 2024, atau Halaman Pencarian"
+                                    class="w-full text-xs sm:text-sm font-bold text-slate-800 bg-transparent focus:outline-none"
+                                >
+                                <button type="button" onclick="document.getElementById('report-location').value=''; document.getElementById('report-location').focus();" class="text-slate-400 hover:text-slate-600 p-1">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1.5">Anda dapat mengubah lokasi di atas jika kesalahan berada pada ayat, hadits, atau halaman web lain.</p>
+                        </div>
+
+                        <!-- 3. Bagian yang Perlu Dikoreksi -->
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-900 mb-2">3. Bagian yang Perlu Dikoreksi <span class="text-rose-500">*</span></label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <!-- Current Text -->
+                                <div class="rounded-2xl border border-rose-200 bg-rose-50/30 p-3">
+                                    <div class="flex items-center justify-between text-[11px] mb-1.5">
+                                        <span class="font-bold text-rose-700 flex items-center gap-1">
+                                            <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Teks / Kondisi Saat Ini
+                                        </span>
+                                        <span class="text-slate-400">Tercantum</span>
+                                    </div>
+                                    <textarea id="report-current-text" rows="2" placeholder="Tempel teks yang keliru atau jelaskan error tampilan..." class="w-full bg-white rounded-xl p-2.5 text-xs sm:text-sm text-slate-800 border border-rose-100 focus:outline-none focus:border-rose-400">لَا يَشْرَبَنَّ أَحَدٌ مِنْكُمْ قَائِمًا</textarea>
+                                    <p class="text-[10px] italic text-slate-400 mt-1 text-right">Contoh bagian yang dilaporkan</p>
+                                </div>
+
+                                <!-- Proposed Correction -->
+                                <div class="rounded-2xl border border-emerald-200 bg-emeraldMint/30 p-3">
+                                    <div class="flex items-center justify-between text-[11px] mb-1.5">
+                                        <span class="font-bold text-emeraldDeep flex items-center gap-1">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Koreksi yang Diusulkan
+                                        </span>
+                                        <span class="text-emerald-700 font-semibold">Rekomendasi</span>
+                                    </div>
+                                    <textarea id="report-proposed-text" rows="2" placeholder="Tuliskan perbaikan harakat, terjemahan, atau perilaku web yang diharapkan..." class="w-full bg-white rounded-xl p-2.5 text-xs sm:text-sm text-slate-800 border border-emerald-100 focus:outline-none focus:border-emeraldDeep">نَهَى أَنْ يَشْرَبَ الرَّجُلُ قَائِمًا</textarea>
+                                    <p class="text-[10px] italic text-emerald-700/80 mt-1 text-right">Sesuai nash Shahih Muslim</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Deskripsi Masalah & Sumber Rujukan -->
+                        <div>
+                            <label for="report-description" class="block text-xs sm:text-sm font-bold text-slate-900 mb-2">4. Deskripsi Masalah & Sumber Rujukan Pembanding <span class="text-rose-500">*</span></label>
+                            <textarea 
+                                id="report-description" 
+                                rows="4" 
+                                required
+                                minlength="20"
+                                oninput="updateCharCount(this)"
+                                placeholder="Jelaskan rujukan kitab cetak, syarah hadits, edisi mushaf standar Kemenag RI, atau langkah-langkah terjadinya bug teknis pada website..."
+                                class="w-full rounded-2xl bg-[#F4F7FA] border border-slate-200 p-4 text-xs sm:text-sm text-slate-800 focus:outline-none focus:bg-white focus:border-emeraldDeep transition-colors"
+                            ></textarea>
+                            <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1.5">
+                                <span>Sertakan juz/jilid dan nomor halaman jika mengutip kitab turats, atau browser jika melaporkan bug.</span>
+                                <span id="report-char-counter" class="font-semibold">0 / Min. 20 karakter</span>
+                            </div>
+                        </div>
+
+                        <!-- 5. Informasi Pelapor (Opsional) -->
+                        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                                    <i data-lucide="user-check" class="w-4 h-4 text-emeraldDeep"></i>
+                                    5. Informasi Pelapor (Opsional)
+                                </span>
+                                <span class="text-[11px] text-slate-400">Untuk konfirmasi hasil takhrij</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap / Gelar</label>
+                                    <input type="text" placeholder="Misal: Ust. Muhammad Farhan, Lc." class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Email atau No. WhatsApp Aktif</label>
+                                    <input type="text" placeholder="nama@email.com atau 0812xxxxxxx" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+                                </div>
+                            </div>
+
+                            <label class="mt-3 flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                                <input type="checkbox" checked class="rounded accent-emeraldDeep">
+                                <span>Izinkan dewan tahqiq menghubungi saya apabila membutuhkan foto fisik rujukan kitab cetak yang bersangkutan.</span>
+                            </label>
+                        </div>
+
+                        <!-- 3-Stage Review Protocol Banner -->
+                        <div class="bg-emeraldMint/60 border border-emerald-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emeraldDeep flex items-center justify-center shrink-0">
+                                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs sm:text-sm font-bold text-slate-900">Protokol Peninjauan 3 Tahap</h4>
+                                    <p class="text-[11px] text-slate-600">Laporan Anda ditelaah melalui: 1. Pra-filter AI → 2. Verifikasi Kitab Fisik / Tim Teknis → 3. Approval Asatidz.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs font-bold flex items-center justify-center">1</span>
+                                <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center">2</span>
+                                <span class="w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center">3</span>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+                            <button type="button" onclick="goBackFromReport()" class="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors">
+                                Batal / Kembali ke Halaman Sebelumnya
+                            </button>
+                            <button type="submit" class="px-6 py-2.5 rounded-full bg-emeraldDeep hover:bg-emeraldHover text-white text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-2 shadow-md">
+                                <span>Kirim Laporan</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Bottom 3 Trust Badges -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-white rounded-2xl border border-slate-200/90 p-4 flex items-start gap-3 shadow-card">
+                        <i data-lucide="book-check" class="w-5 h-5 text-emeraldDeep shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="text-xs font-extrabold text-slate-900">Mushaf Standar Kemenag</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Rujukan teks Qur'an mengacu pada edisi rasm Utsmani resmi Lajnah Pentashihan.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200/90 p-4 flex items-start gap-3 shadow-card">
+                        <i data-lucide="library" class="w-5 h-5 text-emeraldDeep shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="text-xs font-extrabold text-slate-900">Kitab Hadits Al-Mu'tamad</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Penomoran terindeks dengan cetakan klasik Syakir, Fuad Abdul Baqi, dan Syu'aib Al-Arnauth.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200/90 p-4 flex items-start gap-3 shadow-card">
+                        <i data-lucide="heart-handshake" class="w-5 h-5 text-emeraldDeep shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="text-xs font-extrabold text-slate-900">Jariyah Ilmu Bermanfaat</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Setiap ketelitian yang Anda koreksi menjadi sedekah jariyah bagi seluruh umat pembaca.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- GLOBAL FOOTER (MATCHES ALL 6 SCREENSHOTS)                 -->
+    <!-- ========================================================= -->
+    <footer class="bg-white border-t border-slate-200/90 pt-10 pb-8 px-4 sm:px-6 mt-auto">
+        <div class="max-w-6xl mx-auto">
+            <!-- Top Footer Links -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-emeraldMint text-emeraldDeep flex items-center justify-center">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-base font-extrabold text-emeraldDeep">Dalil Online</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-medium text-slate-500">
+                    <button onclick="showToast('Metodologi Takhrij: Verifikasi Sanad & Matan Bersanad')" class="hover:text-emeraldDeep transition-colors">Metodologi Takhrij</button>
+                    <button onclick="navigateTo('hadits-home')" class="hover:text-emeraldDeep transition-colors">Daftar Kutubus Sittah</button>
+                    <button onclick="navigateTo('surah-detail')" class="hover:text-emeraldDeep transition-colors">Panduan Pembacaan</button>
+                    <button onclick="showToast('Ketentuan Privasi: Bebas iklan & menjaga amanah keilmuan')" class="hover:text-emeraldDeep transition-colors">Ketentuan Privasi</button>
+                </div>
+            </div>
+
+            <!-- Centered Doa Kaffaratul Majelis -->
+            <div class="py-8 text-center max-w-2xl mx-auto">
+                <p dir="rtl" class="font-arabic text-xl sm:text-2xl text-emeraldDeep font-bold">
+                    سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ
+                </p>
+                <p class="text-[11px] sm:text-xs italic text-slate-500 mt-2 leading-relaxed">
+                    "Maha Suci Engkau ya Allah, dengan memuji-Mu aku bersaksi bahwa tiada sesembahan yang haq disembah melainkan Diri-Mu, aku memohon ampunan dan bertaubat kepada-Mu." (Doa Kaffaratul Majelis)
+                </p>
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+                <p>© 2025 CariDalil • Sumber Rujukan Nash Al-Qur'an dan Sunnah Terverifikasi.</p>
+                <p>Dirancang dengan khusyuk untuk penuntut ilmu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- REPORT CONFIRMATION MODAL (CUSTOM UI, NO ALERT())         -->
+    <!-- ========================================================= -->
+    <div id="report-success-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 text-center shadow-2xl border border-slate-100 view-section">
+            <div class="w-14 h-14 rounded-2xl bg-emeraldMint text-emeraldDeep flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+            </div>
+            <span class="inline-block bg-emeraldMint text-emeraldDeep text-[11px] font-bold px-3 py-0.5 rounded-full mb-2">
+                Tiket Laporan #CD-8942
+            </span>
+            <h3 class="text-xl font-extrabold text-slate-900">Jazakumullahu Khairan!</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                Laporan Anda telah diterima dan masuk ke antrean <strong>Protokol Peninjauan 3 Tahap</strong> oleh Dewan Tahqiq & Tim Teknis CariDalil.
+            </p>
+            <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+                <button onclick="closeReportModalAndReturn()" class="w-full bg-emeraldDeep hover:bg-emeraldHover text-white text-xs sm:text-sm font-bold py-3 rounded-full transition-colors">
+                    Kembali ke Halaman Dalil
+                </button>
             </div>
         </div>
     </div>
 
+    <!-- ========================================================= -->
+    <!-- TOAST NOTIFICATION BANNER                                 -->
+    <!-- ========================================================= -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2 max-w-sm"></div>
 
-    <!-- ================= 2. HALAMAN DASHBOARD (Hidden by Default) ================= -->
-    <div id="dashboard-page" class="hidden min-h-full flex flex-col">
-        <!-- Navbar -->
-        <nav class="bg-white border-b border-slate-200">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="flex h-16 justify-between">
-                    <div class="flex items-center space-x-3">
-                        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold">
-                            🚀
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+    <!-- ========================================================= -->
+    <script>
+        // ==========================================
+        // 1. DATA DEFINITIONS
+        // ==========================================
+        const SURAH_DATA = [
+            { number: 1, name: "Al-Fatihah", meaning: "Pembuka", ayatCount: 7, arabic: "الفَاتِحَة", type: "Makkiyah", juz: 1, revelation: 5 },
+            { number: 2, name: "Al-Baqarah", meaning: "Sapi", ayatCount: 286, arabic: "البَقَرَة", type: "Madaniyah", juz: 1, revelation: 87 },
+            { number: 3, name: "Ali 'Imran", meaning: "Keluarga Imran", ayatCount: 200, arabic: "آلِ عِمْرَان", type: "Madaniyah", juz: 3, revelation: 89 },
+            { number: 4, name: "An-Nisa'", meaning: "Perempuan", ayatCount: 176, arabic: "النِّسَاء", type: "Madaniyah", juz: 4, revelation: 92 },
+            { number: 5, name: "Al-Ma'idah", meaning: "Hidangan", ayatCount: 120, arabic: "المَائِدَة", type: "Madaniyah", juz: 6, revelation: 112 },
+            { number: 6, name: "Al-An'am", meaning: "Binatang Ternak", ayatCount: 165, arabic: "الأَنْعَام", type: "Makkiyah", juz: 7, revelation: 55 },
+            { number: 7, name: "Al-A'raf", meaning: "Tempat Tertinggi", ayatCount: 206, arabic: "الأَعْرَاف", type: "Makkiyah", juz: 8, revelation: 39 },
+            { number: 8, name: "Al-Anfal", meaning: "Rampasan Perang", ayatCount: 75, arabic: "الأَنْفَال", type: "Madaniyah", juz: 9, revelation: 88 },
+            { number: 9, name: "At-Taubah", meaning: "Pengampunan", ayatCount: 129, arabic: "التَّوْبَة", type: "Madaniyah", juz: 10, revelation: 113 },
+            { number: 10, name: "Yunus", meaning: "Nabi Yunus", ayatCount: 109, arabic: "يُونُس", type: "Makkiyah", juz: 11, revelation: 51 },
+            { number: 11, name: "Hud", meaning: "Nabi Hud", ayatCount: 123, arabic: "هُود", type: "Makkiyah", juz: 11, revelation: 52 },
+            { number: 12, name: "Yusuf", meaning: "Nabi Yusuf", ayatCount: 111, arabic: "يُوسُف", type: "Makkiyah", juz: 12, revelation: 53 }
+        ];
+
+        const AL_FATIHAH_AYAT = [
+            {
+                number: 1,
+                arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+                latin: "Bismillāhir-raḥmānir-raḥīm(i)",
+                translation: "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang."
+            },
+            {
+                number: 2,
+                arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+                latin: "Al-ḥamdu lillāhi rabbil-'ālamīn(a)",
+                translation: "Segala puji bagi Allah, Tuhan semesta alam."
+            },
+            {
+                number: 3,
+                arabic: "الرَّحْمَٰنِ الرَّحِيمِ",
+                latin: "Ar-raḥmānir-raḥīm(i)",
+                translation: "Maha Pengasih, Maha Penyayang."
+            },
+            {
+                number: 4,
+                arabic: "مَالِكِ يَوْمِ الدِّينِ",
+                latin: "Māliki yaumid-dīn(i)",
+                translation: "Pemilik hari pembalasan."
+            },
+            {
+                number: 5,
+                arabic: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+                latin: "Iyyāka na'budu wa iyyāka nasta'īn(u)",
+                translation: "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan."
+            },
+            {
+                number: 6,
+                arabic: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+                latin: "Ihdinaṣ-ṣirāṭal-mustaqīm(a)",
+                translation: "Tunjukilah kami jalan yang lurus."
+            },
+            {
+                number: 7,
+                arabic: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+                latin: "Ṣirāṭal-lażīna an'amta 'alaihim, gairil-magḍūbi 'alaihim wa laḍ-ḍāllīn(a)",
+                translation: "(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat."
+            }
+        ];
+
+        const HADITH_BOOKS = [
+            { name: "Musnad Ahmad", meta: "31 bab • 26.363 hadits", arabic: "مسند أحمد" },
+            { name: "Shahih Muslim", meta: "57 bab • 5.362 hadits", arabic: "صحيح مسلم" },
+            { name: "Shahih Bukhari", meta: "97 bab • 7.008 hadits", arabic: "صحيح البخاري" },
+            { name: "Musnad Imam Syafi'i", meta: "37 bab • 1.800 hadits", arabic: "مسند الإمام الشافعي" },
+            { name: "Sunan Abu Dawud", meta: "43 bab • 4.590 hadits", arabic: "سنن أبي داود" },
+            { name: "Sunan Ibnu Majah", meta: "38 bab • 4.332 hadits", arabic: "سنن ابن ماجه" },
+            { name: "Sunan Nasai", meta: "52 bab • 5.662 hadits", arabic: "سنن النسائي" },
+            { name: "Sunan Tirmidzi", meta: "49 bab • 3.891 hadits", arabic: "سنن الترمذي" },
+            { name: "Riyadhus Shalihin", meta: "20 bab • 369 hadits", arabic: "رياض الصالحين" }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE
+        // ==========================================
+        let currentView = 'quran-home';
+        let previousView = 'quran-home';
+        let currentSurahList = [...SURAH_DATA];
+        let quranArabicSize = 30; // px
+        let showLatin = true;
+        let showArti = true;
+        let hadithArabicLarge = false;
+
+        // ==========================================
+        // 3. NAVIGATION & ROUTING
+        // ==========================================
+        function navigateTo(viewId) {
+            if (viewId !== 'lapor') {
+                previousView = currentView;
+            }
+            currentView = viewId;
+
+            // Hide all views
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+
+            // Show target view
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update Navbar Active Pill States
+            updateNavbarState(viewId);
+
+            // Scroll smoothly to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateNavbarState(viewId) {
+            const navMap = {
+                'quran-home': 'quran',
+                'surah-detail': 'quran',
+                'hadits-home': 'hadits',
+                'hadits-search': 'hadits',
+                'hadits-detail': 'hadits',
+                'lapor': 'lapor'
+            };
+            const activeGroup = navMap[viewId] || 'quran';
+
+            // Desktop pills
+            ['quran', 'hadits', 'lapor'].forEach(key => {
+                const btn = document.getElementById(`nav-${key}`);
+                const mBtn = document.getElementById(`m-nav-${key}`);
+                if (key === activeGroup) {
+                    btn.className = 'nav-pill px-5 py-2 rounded-full text-sm font-bold transition-all bg-emeraldMint text-emeraldDeep shadow-xs';
+                    if (mBtn) mBtn.className = 'w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold bg-emeraldMint text-emeraldDeep';
+                } else {
+                    btn.className = 'nav-pill px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-emeraldDeep hover:bg-white transition-all';
+                    if (mBtn) mBtn.className = 'w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50';
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function focusActiveSearch() {
+            if (currentView === 'quran-home') {
+                document.getElementById('quran-search-input').focus();
+            } else if (currentView === 'hadits-home') {
+                document.getElementById('hadits-home-search').focus();
+            } else {
+                navigateTo('quran-home');
+                setTimeout(() => document.getElementById('quran-search-input').focus(), 100);
+            }
+        }
+
+        // ==========================================
+        // 4. VIEW 1 & 2: AL-QUR'AN LOGIC
+        // ==========================================
+        function renderSurahGrid(list) {
+            const grid = document.getElementById('surah-grid');
+            const emptyState = document.getElementById('surah-empty-state');
+            const countLabel = document.getElementById('surah-count-label');
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                countLabel.textContent = '0 Surah ditemukan';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            countLabel.textContent = `Menampilkan ${list.length} Surah`;
+
+            grid.innerHTML = list.map(surah => {
+                const isFatihah = surah.number === 1;
+                return `
+                    <div 
+                        onclick="handleSurahClick(${surah.number})" 
+                        class="group bg-white rounded-2xl border ${isFatihah ? 'border-emerald-300 ring-2 ring-emeraldMint/60' : 'border-slate-200/90'} hover:border-emeraldDeep hover:shadow-soft transition-all p-4 sm:p-5 flex items-center justify-between cursor-pointer shadow-card"
+                    >
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-emeraldMint group-hover:bg-emeraldDeep text-emeraldDeep group-hover:text-white font-extrabold text-sm flex items-center justify-center transition-colors shrink-0">
+                                ${surah.number}
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-emeraldDeep transition-colors">${surah.name}</h3>
+                                    ${isFatihah ? '<span class="text-[10px] font-bold bg-emeraldMint text-emeraldDeep px-2 py-0.5 rounded-full">Baca Lengkap</span>' : ''}
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">${surah.meaning} • ${surah.ayatCount} ayat</p>
+                            </div>
                         </div>
-                        <span class="font-bold text-lg text-slate-900">AppDashboard</span>
+                        <span class="font-arabic text-2xl sm:text-[26px] text-slate-800 group-hover:text-emeraldDeep transition-colors pl-2">
+                            ${surah.arabic}
+                        </span>
                     </div>
-                    <div class="flex items-center space-x-4">
-                        <span id="user-display-email" class="text-sm font-medium text-slate-700">user@email.com</span>
-                        <button onclick="handleLogout()" class="rounded-md bg-slate-100 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-200 transition-all">
-                            Keluar
-                        </button>
+                `;
+            }).join('');
+        }
+
+        function handleSurahClick(surahNumber) {
+            if (surahNumber === 1) {
+                navigateTo('surah-detail');
+            } else {
+                const surah = SURAH_DATA.find(s => s.number === surahNumber);
+                showToast(`Membuka pratinjau QS. ${surah.name} (${surah.ayatCount} Ayat) — Klik Al-Fatihah untuk mode baca penuh.`);
+            }
+        }
+
+        function filterSurahList(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                currentSurahList = [...SURAH_DATA];
+            } else {
+                currentSurahList = SURAH_DATA.filter(s => 
+                    s.name.toLowerCase().includes(q) || 
+                    s.name.replace(/['-]/g, '').toLowerCase().includes(q.replace(/['-]/g, '')) ||
+                    s.meaning.toLowerCase().includes(q) ||
+                    String(s.number) === q ||
+                    (q.startsWith('2:') && s.number === 2)
+                );
+            }
+            renderSurahGrid(currentSurahList);
+        }
+
+        function handleQuranSearch(event) {
+            event.preventDefault();
+            const val = document.getElementById('quran-search-input').value.trim().toLowerCase();
+            if (val === '1' || val.includes('fatihah')) {
+                navigateTo('surah-detail');
+                return;
+            }
+            filterSurahList(val);
+            if (currentSurahList.length === 1 && currentSurahList[0].number === 1) {
+                navigateTo('surah-detail');
+            }
+        }
+
+        function quickOpenAlFatihah() {
+            document.getElementById('quran-search-input').value = 'Al-Fatihah';
+            navigateTo('surah-detail');
+        }
+
+        function filterAndFillQuran(term) {
+            const input = document.getElementById('quran-search-input');
+            input.value = term;
+            filterSurahList(term);
+        }
+
+        function resetQuranSearch() {
+            document.getElementById('quran-search-input').value = '';
+            currentSurahList = [...SURAH_DATA];
+            renderSurahGrid(currentSurahList);
+        }
+
+        function sortSurahList(mode) {
+            if (mode === 'az') {
+                currentSurahList.sort((a, b) => a.name.localeCompare(b.name));
+            } else {
+                currentSurahList.sort((a, b) => a.number - b.number);
+            }
+            renderSurahGrid(currentSurahList);
+        }
+
+        function setQuranTab(btn, type) {
+            document.querySelectorAll('.quran-tab-btn').forEach(b => {
+                b.className = 'quran-tab-btn px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all';
+            });
+            btn.className = 'quran-tab-btn px-5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-emeraldDeep shadow-sm transition-all';
+
+            if (type === 'turun') {
+                currentSurahList.sort((a, b) => a.revelation - b.revelation);
+                showToast('Diurutkan berdasarkan urutan turunnya wahyu (Nuzulul Qur\'an)');
+            } else if (type === 'juz') {
+                currentSurahList.sort((a, b) => a.juz - b.juz);
+                showToast('Dikelompokkan berdasarkan Juz 1 - 12');
+            } else {
+                currentSurahList.sort((a, b) => a.number - b.number);
+            }
+            renderSurahGrid(currentSurahList);
+        }
+
+        // Render Al-Fatihah 7 Ayat Cards
+        function renderFatihahAyat() {
+            const container = document.getElementById('fatihah-ayat-list');
+            container.innerHTML = AL_FATIHAH_AYAT.map(ayat => `
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-card hover:border-emerald-200 transition-all">
+                    <!-- Top Row: Number Badge + Action Icons -->
+                    <div class="flex items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-full bg-emeraldDeep text-white text-xs font-extrabold flex items-center justify-center shadow-xs">
+                                ${ayat.number}
+                            </span>
+                            <div class="inline-flex items-center bg-slate-100 rounded-lg p-0.5 text-slate-500">
+                                <button onclick="copyText('${ayat.arabic} — ${ayat.translation} (QS. Al-Fatihah: ${ayat.number})')" title="Salin Ayat" class="p-1.5 hover:text-emeraldDeep hover:bg-white rounded-md transition-colors">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="shareCurrentDalil('QS. Al-Fatihah Ayat ${ayat.number}')" title="Bagikan Ayat" class="p-1.5 hover:text-emeraldDeep hover:bg-white rounded-md transition-colors">
+                                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="openReportForm('QS. Al-Fatihah – Ayat ${ayat.number}')" title="Laporkan Kesalahan Ayat Ini" class="p-1.5 hover:text-rose-600 hover:bg-white rounded-md transition-colors">
+                                    <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Arabic Text -->
+                    <p dir="rtl" style="font-size: ${quranArabicSize}px;" class="quran-arabic-text font-arabic text-right text-slate-900 my-3 leading-loose">
+                        ${ayat.arabic}
+                    </p>
+
+                    <!-- Latin Transliteration -->
+                    <p class="quran-latin-text ${showLatin ? '' : 'hidden'} text-xs sm:text-sm italic font-medium text-emerald-700 mt-3">
+                        ${ayat.latin}
+                    </p>
+
+                    <!-- Indonesian Translation -->
+                    <p class="quran-arti-text ${showArti ? '' : 'hidden'} text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                        ${ayat.translation}
+                    </p>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function changeQuranFontSize(delta) {
+            quranArabicSize = Math.min(46, Math.max(22, quranArabicSize + delta));
+            document.querySelectorAll('.quran-arabic-text').forEach(el => {
+                el.style.fontSize = `${quranArabicSize}px`;
+            });
+            showToast(`Ukuran huruf Arab: ${quranArabicSize}px`);
+        }
+
+        function toggleQuranDisplay(type) {
+            if (type === 'latin') {
+                showLatin = !showLatin;
+                const btn = document.getElementById('toggle-latin-btn');
+                btn.className = showLatin 
+                    ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emeraldMint text-emeraldDeep transition-colors flex items-center gap-1.5'
+                    : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15 transition-colors flex items-center gap-1.5';
+                document.querySelectorAll('.quran-latin-text').forEach(el => el.classList.toggle('hidden', !showLatin));
+            } else if (type === 'arti') {
+                showArti = !showArti;
+                const btn = document.getElementById('toggle-arti-btn');
+                btn.className = showArti 
+                    ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emeraldMint text-emeraldDeep transition-colors flex items-center gap-1.5'
+                    : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15 transition-colors flex items-center gap-1.5';
+                document.querySelectorAll('.quran-arti-text').forEach(el => el.classList.toggle('hidden', !showArti));
+            }
+        }
+
+        // ==========================================
+        // 5. VIEW 3, 4, 5: HADITS LOGIC
+        // ==========================================
+        function renderHadithBooks() {
+            const grid = document.getElementById('hadith-books-grid');
+            grid.innerHTML = HADITH_BOOKS.map(book => `
+                <div onclick="searchHaditsQuery('${book.name}')" class="group bg-white rounded-2xl border border-slate-200/90 hover:border-emeraldDeep hover:shadow-soft transition-all p-5 flex items-center justify-between cursor-pointer shadow-card">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-emeraldDeep transition-colors">${book.name}</h3>
+                        <p class="text-xs text-slate-500 mt-1">${book.meta}</p>
+                    </div>
+                    <div class="flex items-center gap-2.5 pl-3">
+                        <span class="font-arabic text-xl sm:text-2xl text-emeraldDeep font-bold">${book.arabic}</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 group-hover:text-emeraldDeep transition-colors"></i>
                     </div>
                 </div>
-            </div>
-        </nav>
+            `).join('');
+        }
 
-        <!-- Main Content Area -->
-        <main class="flex-1 py-10">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <!-- Header Title -->
-                <div class="mb-8">
-                    <h1 class="text-2xl font-bold tracking-tight text-slate-900">Ringkasan Sistem</h1>
-                    <p class="text-sm text-slate-600">Selamat datang kembali di panel kontrol frontend Anda.</p>
-                </div>
+        function setHaditsTab(btn) {
+            document.querySelectorAll('.hadits-tab-btn').forEach(b => {
+                b.className = 'hadits-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-2';
+            });
+            btn.className = 'hadits-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-emeraldDeep shadow-sm flex items-center gap-2';
+        }
 
-                <!-- Stats Grid -->
-                <div class="grid grid-cols-1 gap-5 sm:grid-cols-3 mb-8">
-                    <div class="overflow-hidden rounded-xl bg-white px-4 py-5 shadow-sm ring-1 ring-slate-900/5 sm:p-6">
-                        <dt class="truncate text-sm font-medium text-slate-500">Total Pengguna</dt>
-                        <dd class="mt-1 text-3xl font-semibold tracking-tight text-slate-900">12,482</dd>
-                        <span class="text-xs text-emerald-600 font-medium">↑ 12% dari bulan lalu</span>
-                    </div>
-                    <div class="overflow-hidden rounded-xl bg-white px
+        function handleHaditsSearch(event) {
+            event.preventDefault();
+            const q = document.getElementById('hadits-home-search').value.trim() || 'minum berdiri';
+            searchHaditsQuery(q);
+        }
+
+        function handleHaditsSearchPageSubmit(event) {
+            event.preventDefault();
+            const q = document.getElementById('hadits-result-search-input').value.trim() || 'minum berdiri';
+            document.getElementById('search-query-display').textContent = `"${q}"`;
+            showToast(`Menampilkan hasil pencarian untuk "${q}"`);
+        }
+
+        function searchHaditsQuery(query) {
+            document.getElementById('hadits-home-search').value = query;
+            document.getElementById('hadits-result-search-input').value = query;
+            document.getElementById('search-query-display').textContent = `"${query}"`;
+            navigateTo('hadits-search');
+        }
+
+        function filterSearchResults(kitab, btn) {
+            document.querySelectorAll('.search-filter-pill').forEach(p => {
+                p.className = 'search-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center gap-1.5';
+            });
+            btn.className = 'search-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-emeraldDeep shadow-sm flex items-center gap-1.5';
+
+            document.querySelectorAll('.hadith-result-card').forEach(card => {
+                if (kitab === 'all' || card.dataset.kitab === kitab) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function toggleHadithFontSize() {
+            hadithArabicLarge = !hadithArabicLarge;
+            const el = document.getElementById('hadith-detail-arabic');
+            if (hadithArabicLarge) {
+                el.classList.remove('text-2xl', 'sm:text-4xl');
+                el.classList.add('text-3xl', 'sm:text-5xl');
+                showToast('Ukuran matan hadits diperbesar');
+            } else {
+                el.classList.remove('text-3xl', 'sm:text-5xl');
+                el.classList.add('text-2xl', 'sm:text-4xl');
+                showToast('Ukuran matan hadits standar');
+            }
+        }
+
+        function copyFullHadith() {
+            const text = `Larangan Minum Sambil Berdiri (HR. Muslim no. 2024)\n\nعَنْ أَنَسٍ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَنَّهُ نَهَى أَنْ يَشْرَبَ الرَّجُلُ قَائِمًا\n\nArtinya: "Dari Anas radhiyallahu 'anhu, dari Nabi shallallahu 'alaihi wa sallam, bahwasanya beliau melarang seseorang minum sambil berdiri." — Sumber: CariDalil`;
+            copyText(text);
+        }
+
+        // ==========================================
+        // 6. VIEW 6: LAPOR KESALAHAN LOGIC
+        // ==========================================
+        function openReportForm(prefillLocation) {
+            const locInput = document.getElementById('report-location');
+            if (prefillLocation) {
+                locInput.value = prefillLocation;
+            } else if (currentView === 'surah-detail') {
+                locInput.value = 'QS. Al-Fatihah (Surah ke-1)';
+            } else if (currentView === 'hadits-detail' || currentView === 'hadits-search') {
+                locInput.value = 'Shahih Muslim – No. 2024 (Larangan Minum Sambil Berdiri)';
+            } else {
+                locInput.value = 'Umum / Masalah Teknis Website CariDalil';
+            }
+            navigateTo('lapor');
+        }
+
+        function goBackFromReport() {
+            navigateTo(previousView || 'quran-home');
+        }
+
+        function updateReportCategoryUI(radio) {
+            document.querySelectorAll('.report-cat-card').forEach(card => {
+                card.className = 'report-cat-card cursor-pointer rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:border-emerald-300 p-3.5 flex items-start gap-3 transition-all';
+            });
+            const parent = radio.closest('.report-cat-card');
+            parent.className = 'report-cat-card cursor-pointer rounded-2xl border-2 border-emeraldDeep bg-emeraldMint/30 p-3.5 flex items-start gap-3 transition-all';
+
+            if (radio.value === 'Masalah Teknis / Bug Website') {
+                document.getElementById('report-location').value = 'Halaman Web CariDalil (Bug Teknis / UI)';
+                document.getElementById('report-current-text').placeholder = 'Jelaskan fitur atau halaman yang mengalami kendala...';
+                document.getElementById('report-proposed-text').placeholder = 'Jelaskan fungsi normal yang diharapkan...';
+            }
+        }
+
+        function updateCharCount(textarea) {
+            const len = textarea.value.length;
+            const counter = document.getElementById('report-char-counter');
+            counter.textContent = `${len} / Min. 20 karakter`;
+            counter.className = len >= 20 ? 'font-bold text-emeraldDeep' : 'font-semibold text-slate-400';
+        }
+
+        function submitReportForm(event) {
+            event.preventDefault();
+            document.getElementById('report-success-modal').classList.remove('hidden');
+        }
+
+        function closeReportModalAndReturn() {
+            document.getElementById('report-success-modal').classList.add('hidden');
+            document.getElementById('report-form').reset();
+            document.getElementById('report-char-counter').textContent = '0 / Min. 20 karakter';
+            goBackFromReport();
+        }
+
+        // ==========================================
+        // 7. UTILITIES: CLIPBOARD & TOASTS
+        // ==========================================
+        function copyText(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Berhasil disalin ke papan klip (clipboard)');
+            } catch (err) {
+                showToast('Gagal menyalin teks');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function shareCurrentDalil(title) {
+            copyText(`${title} — Baca selengkapnya di CariDalil`);
+            showToast(`Tautan "${title}" siap dibagikan!`);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto bg-emeraldDeep text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-emerald-700/60 flex items-center gap-2.5 view-section';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // ==========================================
+        // 8. INITIALIZATION ON WINDOW LOAD
+        // ==========================================
+        window.onload = function() {
+            renderSurahGrid(SURAH_DATA);
+            renderFatihahAyat();
+            renderHadithBooks();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
